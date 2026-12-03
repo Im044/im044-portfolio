@@ -1,8 +1,8 @@
 let PROFILE = null;
 let ALL_REPOS = [];
+let activeSkillFilter = "all";
 let activeRepoFilter = "all";
 
-const visibleWaves = { soc: true, it: true, ai: true, aiLine: true };
 const termOut = document.getElementById("terminalOutput");
 const termInput = document.getElementById("terminalInput");
 const toastEl = document.getElementById("toast");
@@ -28,25 +28,6 @@ const SIM_SCENARIOS = {
     "3. RCA: Tighten egress policy & update SIEM alert threshold."
 };
 
-const ACCORDION_ITEMS = [
-  {
-    title: "60-Second Interview Pitch — Why Hire Muhammed Muffasil?",
-    body: "4+ years of hands-on enterprise IT & SOC L2 experience sustaining 98%+ SLA compliance across Microsoft 365, Entra ID, Active Directory, Intune, Defender, Sophos, Zorus, and AWS VPCs—paired with Python, PowerShell, and local AI automation that cut onsite interventions by 30%+."
-  },
-  {
-    title: "Microsoft, Cisco, CompTIA & AI Certifications",
-    body: "Enhance Endpoint Security with Microsoft Intune & Security Copilot (Microsoft) • Manage Microsoft Entra Application Access (Microsoft) • Cisco Networking Basics (Cisco) • Windows Server Administration (AD DS & GPO) • Network+ Essentials • Cybersecurity Fundamentals • Prompt Engineering & Generative AI Integration (AlmaBetter)."
-  },
-  {
-    title: "Education — MBA (2024) & B.Com (2021)",
-    body: "Master of Business Administration (MBA, 2024) in Operations & Information Systems Management from Apoorva Institute of Management and Science, Hyderabad • Bachelor of Commerce (B.Com, 2021) in Business Computing from Trinity Degree College, Telangana."
-  },
-  {
-    title: "Forkable Template — How Anyone Can Reuse This Portfolio",
-    body: "Click 'Fork This Template' in the footer, edit data/profile.json with your own resume and GitHub username, and enable GitHub Pages (GitHub Actions) to deploy your own 6minded-inspired interactive portfolio in 2 minutes."
-  }
-];
-
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
@@ -58,128 +39,6 @@ function appendTerminal(text) {
   termOut.scrollTop = termOut.scrollHeight;
 }
 
-function runPreloader() {
-  const el = document.getElementById("preloader");
-  const pct = document.getElementById("preloaderPct");
-  let val = 0;
-  const timer = setInterval(() => {
-    val = Math.min(100, val + 20);
-    pct.textContent = `${val}%`;
-    if (val >= 100) {
-      clearInterval(timer);
-      setTimeout(() => el.classList.add("done"), 180);
-    }
-  }, 85);
-}
-
-function drawWaveChart() {
-  const canvas = document.getElementById("waveChart");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const w = (canvas.width = canvas.parentElement.clientWidth);
-  const h = (canvas.height = 280);
-  ctx.clearRect(0, 0, w, h);
-
-  // Subtle horizontal gridlines
-  ctx.strokeStyle = "rgba(255,255,255,0.06)";
-  ctx.lineWidth = 1;
-  for (let y = 40; y < h; y += 60) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-
-  const drawCurve = (points, color, fillAlpha) => {
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    points.forEach((p, i) => {
-      const x = (i / (points.length - 1)) * w;
-      const y = h - p * (h - 36);
-      if (i === 0) ctx.lineTo(x, y);
-      else {
-        const prevX = ((i - 1) / (points.length - 1)) * w;
-        const prevY = h - points[i - 1] * (h - 36);
-        const cx = (prevX + x) / 2;
-        ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
-      }
-    });
-    ctx.lineTo(w, h);
-    ctx.closePath();
-
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, fillAlpha);
-    grad.addColorStop(1, "rgba(5,2,18,0)");
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    ctx.beginPath();
-    points.forEach((p, i) => {
-      const x = (i / (points.length - 1)) * w;
-      const y = h - p * (h - 36);
-      if (i === 0) ctx.moveTo(x, y);
-      else {
-        const prevX = ((i - 1) / (points.length - 1)) * w;
-        const prevY = h - points[i - 1] * (h - 36);
-        const cx = (prevX + x) / 2;
-        ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
-      }
-    });
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-  };
-
-  if (visibleWaves.soc) drawCurve([0.28, 0.52, 0.68, 0.78, 0.9], "#00B4D8", "rgba(0, 180, 216, 0.25)");
-  if (visibleWaves.it) drawCurve([0.42, 0.48, 0.62, 0.74, 0.84], "#7B4DFF", "rgba(123, 77, 255, 0.22)");
-  if (visibleWaves.ai) drawCurve([0.18, 0.34, 0.56, 0.82, 0.94], "#7ED321", "rgba(126, 211, 33, 0.20)");
-
-  if (visibleWaves.aiLine) {
-    const pts = [0.22, 0.38, 0.6, 0.85, 0.96];
-    ctx.save();
-    ctx.setLineDash([6, 6]);
-    ctx.beginPath();
-    pts.forEach((p, i) => {
-      const x = (i / (pts.length - 1)) * w;
-      const y = h - p * (h - 36);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  }
-}
-
-function initScrollRevealsAndCounters() {
-  const reveals = document.querySelectorAll("[data-reveal]");
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("revealed");
-          e.target.querySelectorAll(".count-up").forEach((numEl) => {
-            if (numEl.dataset.counted) return;
-            numEl.dataset.counted = "1";
-            const target = Number(numEl.dataset.target);
-            let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 24));
-            const t = setInterval(() => {
-              cur = Math.min(target, cur + step);
-              numEl.textContent = String(cur);
-              if (cur >= target) clearInterval(t);
-            }, 24);
-          });
-          obs.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  reveals.forEach((el) => obs.observe(el));
-}
-
 function inferCategory(name, desc) {
   const hay = `${name} ${desc || ""}`.toLowerCase();
   if (/soc|security|hardening|triage|log|mitre/.test(hay)) return "soc";
@@ -187,40 +46,40 @@ function inferCategory(name, desc) {
   return "it";
 }
 
-function renderExperience() {
-  const list = document.getElementById("experienceList");
-  list.innerHTML = PROFILE.experience
+function renderSkills() {
+  const grid = document.getElementById("skillsGrid");
+  const cats = PROFILE.skillCategories.filter(
+    (c) => activeSkillFilter === "all" || c.id === activeSkillFilter
+  );
+  grid.innerHTML = cats
     .map(
-      (e) => `
-      <article class="exp-card">
-        <h4>${e.role}</h4>
-        <div class="exp-meta">${e.company} • ${e.period}</div>
-        <ul>${e.highlights.slice(0, 2).map((h) => `<li>${h}</li>`).join("")}</ul>
-      </article>`
+      (cat) => `
+      <div class="skill-group">
+        <h4>${cat.title}</h4>
+        <div class="tag-wrap">
+          ${cat.items.map((item) => `<span class="tag">${item}</span>`).join("")}
+        </div>
+      </div>`
     )
     .join("");
 }
 
-function renderAccordion() {
-  const list = document.getElementById("accordionList");
-  list.innerHTML = ACCORDION_ITEMS.map(
-    (item, idx) => `
-    <div class="acc-row ${idx % 2 === 1 ? "dark-row" : ""} ${idx === 0 ? "open" : ""}">
-      <button class="acc-btn">
-        <span>${item.title}</span>
-        <span class="acc-plus">${idx === 0 ? "−" : "+"}</span>
-      </button>
-      <div class="acc-panel">${item.body}</div>
-    </div>`
-  ).join("");
-
-  list.querySelectorAll(".acc-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const row = btn.parentElement;
-      const isOpen = row.classList.toggle("open");
-      btn.querySelector(".acc-plus").textContent = isOpen ? "−" : "+";
-    });
-  });
+function renderExperience() {
+  document.getElementById("experienceList").innerHTML = PROFILE.experience
+    .map(
+      (e) => `
+      <article class="exp-item">
+        <div class="exp-top">
+          <div>
+            <strong>${e.role}</strong>
+            <div class="exp-company">${e.company} • ${e.location}</div>
+          </div>
+          <span class="exp-period">${e.period}</span>
+        </div>
+        <ul>${e.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
+      </article>`
+    )
+    .join("");
 }
 
 function renderProjects() {
@@ -239,13 +98,15 @@ function renderProjects() {
   document.getElementById("projectsGrid").innerHTML = filtered
     .map(
       (r) => `
-      <article class="repo-card">
+      <article class="repo-tile">
         <div>
-          <span class="repo-tag">${r.category.toUpperCase()} • ${r.lang || "Multi-stack"}</span>
-          <h4>${r.name}</h4>
+          <a href="${r.url}" target="_blank" rel="noreferrer">${r.name}</a>
           <p>${r.desc || "Enterprise security & automation repository."}</p>
         </div>
-        <a href="${r.url}" target="_blank" rel="noreferrer" class="repo-link">View project ↗</a>
+        <div class="repo-meta">
+          <span>${r.lang || "Multi-stack"}</span>
+          <span>${r.category.toUpperCase()} • ★ ${r.stars ?? 0}</span>
+        </div>
       </article>`
     )
     .join("");
@@ -270,7 +131,7 @@ async function syncLiveGithub() {
       ALL_REPOS = mapped;
       renderProjects();
       showToast(`Synced ${mapped.length} live repos from @${PROFILE.handle}`);
-      appendTerminal(`[ok] Synced ${mapped.length} live repositories.`);
+      appendTerminal(`[ok] Synced ${mapped.length} live repositories from GitHub API.`);
     }
   } catch (err) {
     appendTerminal(`[warn] Using cached profile repos (${err.message}).`);
@@ -293,39 +154,49 @@ function handleTerminalCommand(raw) {
 }
 
 async function init() {
-  runPreloader();
   const resp = await fetch("data/profile.json");
   PROFILE = await resp.json();
 
   document.getElementById("heroSummary").textContent = PROFILE.summary;
+  document.getElementById("metricsGrid").innerHTML = PROFILE.metrics
+    .map(
+      (m) => `
+      <div class="kpi-box">
+        <div class="kpi-val">${m.value}</div>
+        <div class="kpi-lbl">${m.label}</div>
+      </div>`
+    )
+    .join("");
+
+  document.getElementById("educationList").innerHTML = PROFILE.education
+    .map(
+      (ed) => `
+      <div>
+        <strong>${ed.degree}</strong> (${ed.year})<br/>
+        <span class="exp-period">${ed.school} — ${ed.focus}</span>
+      </div>`
+    )
+    .join("");
+
+  document.getElementById("certsList").innerHTML = PROFILE.certifications
+    .map((c) => `<li>${c}</li>`)
+    .join("");
+
   ALL_REPOS = PROFILE.featuredRepos.map((r) => ({ ...r, stars: 0 }));
-
+  renderSkills();
   renderExperience();
-  renderAccordion();
   renderProjects();
-  drawWaveChart();
-  window.addEventListener("resize", drawWaveChart);
-  initScrollRevealsAndCounters();
-
-  document.querySelectorAll(".wave-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const k = btn.dataset.wave;
-      visibleWaves[k] = !visibleWaves[k];
-      btn.classList.toggle("active", visibleWaves[k]);
-      drawWaveChart();
-    });
-  });
 
   document.getElementById("simOutput").textContent = SIM_SCENARIOS.powershell;
-  document.querySelectorAll(".sim-btn").forEach((btn) => {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".sim-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("simOutput").textContent = SIM_SCENARIOS[btn.dataset.sim];
     });
   });
 
-  appendTerminal(`Welcome to ${PROFILE.name}'s CLI. Type 'help'.`);
+  appendTerminal(`Welcome to ${PROFILE.name}'s workstation. Type 'help'.`);
   syncLiveGithub();
 
   document.getElementById("copyEmailBtn").addEventListener("click", async () => {
@@ -340,12 +211,19 @@ async function init() {
   document.getElementById("refreshGithubBtn").addEventListener("click", syncLiveGithub);
   document.getElementById("repoSearch").addEventListener("input", renderProjects);
 
-  document.querySelectorAll(".filter-pills .pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-pills .pill").forEach((p) => p.classList.remove("active"));
+  document.querySelectorAll(".filter-pills").forEach((group) => {
+    group.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      group.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
-      activeRepoFilter = btn.dataset.filter;
-      renderProjects();
+      if (group.dataset.target === "skills") {
+        activeSkillFilter = btn.dataset.filter;
+        renderSkills();
+      } else {
+        activeRepoFilter = btn.dataset.filter;
+        renderProjects();
+      }
     });
   });
 
@@ -355,15 +233,11 @@ async function init() {
     termInput.value = "";
   });
 
-  const focusTerminal = () => {
-    document.getElementById("terminalSection").scrollIntoView({ behavior: "smooth" });
-    termInput.focus();
-  };
-  document.getElementById("openTerminalBtn").addEventListener("click", focusTerminal);
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      focusTerminal();
+      document.getElementById("terminalSection").scrollIntoView({ behavior: "smooth" });
+      termInput.focus();
     }
   });
 }
