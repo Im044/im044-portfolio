@@ -1,0 +1,150 @@
+{
+  "name": "MOHD MUFFASIL",
+  "handle": "Im044",
+  "headline": "SOC Analyst L2 • Senior IT Support & Systems Administrator • AI & Automation Builder",
+  "location": "Hyderabad, Telangana, India",
+  "email": "mdmufasil893@gmail.com",
+  "phone": "+91 8897860250",
+  "linkedin": "https://linkedin.com/in/mohd-muffasil-661191209",
+  "github": "https://github.com/Im044",
+  "summary": "4+ years of enterprise IT, identity & endpoint security, and SOC Tier-2 operations experience. Subject-matter expert across Microsoft 365, Entra ID / Active Directory, Intune, Defender, Sophos, Zorus, AWS VPC networking, Linux servers, Docker, and local-first AI agent automation. Sustained 98%+ SLA compliance with white-glove executive support.",
+  "metrics": [
+    { "label": "Enterprise Experience", "value": "4+ Years" },
+    { "label": "SLA Compliance", "value": "98%+" },
+    { "label": "Public GitHub Repos", "value": "47+" },
+    { "label": "Onsite Intervention Drop", "value": "30%+" }
+  ],
+  "skillCategories": [
+    {
+      "id": "soc",
+      "title": "SOC L2 & Endpoint Security",
+      "items": [
+        "Tier-2 Incident Triage & RCA",
+        "Microsoft Defender for Endpoint",
+        "Sophos Central & Zorus Security",
+        "MFA & Conditional Access",
+        "System Hardening & UFW/SSH",
+        "MITRE ATT&CK Correlation"
+      ]
+    },
+    {
+      "id": "it",
+      "title": "IT, M365 & Cloud Infrastructure",
+      "items": [
+        "Microsoft Entra ID & AD DS / GPO",
+        "Microsoft Intune & Autopilot",
+        "Exchange, Teams & SharePoint Online",
+        "AWS VPC, Subnets, NAT & NACLs",
+        "Windows Server 2016/2019/2022",
+        "Ubuntu / Debian / CentOS Linux"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI Agents & DevOps Automation",
+      "items": [
+        "Autonomous AI Agents (TS & Python)",
+        "Ollama Local LLMs & OpenAI APIs",
+        "PowerShell & Bash Automation",
+        "Docker & Docker Compose",
+        "n8n Workflow Orchestration",
+        "Git, GitHub Actions & Ansible"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "IT Support Specialist (Tier 2 / T2)",
+      "company": "Cameo Global Communications Pvt. Ltd",
+      "period": "Jul 2025 – Oct 2026",
+      "location": "Hyderabad, India",
+      "highlights": [
+        "Sustained 98%+ SLA compliance across high-severity ConnectWise incident queues.",
+        "Administered on-prem Active Directory DS, GPOs, Kerberos/NTLM access, and Microsoft 365 tenant governance.",
+        "Enforced MFA, Conditional Access, RBAC, and investigated unauthorized access & security incidents with Tier-3 engineers.",
+        "Reduced onsite physical interventions by 30%+ via secure RMM & N-able Take Control diagnostics."
+      ]
+    },
+    {
+      "role": "Senior Technical Support Specialist (Verizon B2B)",
+      "company": "Tech Mahindra Limited",
+      "period": "Oct 2024 – Jul 2025",
+      "location": "Hyderabad, India",
+      "highlights": [
+        "Administered Microsoft Entra ID, Intune, Defender for Endpoint, and M365 Admin Center for enterprise B2B clients.",
+        "Enforced RBAC, Conditional Access, Sophos Central, and Zorus endpoint threat defense.",
+        "Configured AWS VPCs (public/private subnets, route tables, IGW, NAT, Security Groups, NACLs).",
+        "Managed ITAM lifecycles, Freshdesk SLAs, WordPress/MySQL, and enterprise CRM platforms."
+      ]
+    },
+    {
+      "role": "Technical Support Representative",
+      "company": "Foundever Private Limited",
+      "period": "Dec 2022 – Oct 2024",
+      "location": "Hyderabad, India",
+      "highlights": [
+        "Managed Microsoft Intune / MDM compliance policies, app packaging, and automated device enrollment.",
+        "Administered hybrid identity via Microsoft Entra Connect (Password Hash Sync) and core TCP/IP, DNS, DHCP, 802.1X Wi-Fi.",
+        "Built custom PowerShell scripts for bulk onboarding and endpoint audits, plus white-glove C-level support."
+      ]
+    }
+  ],
+  "featuredRepos": [
+    {
+      "name": "soc-alert-triage-agent",
+      "category": "soc",
+      "lang": "Python",
+      "desc": "Local-first SOC L2 alert triage & MITRE ATT&CK correlation agent with Ollama and offline support.",
+      "url": "https://github.com/Im044/soc-alert-triage-agent"
+    },
+    {
+      "name": "ts-ai-agent-starter",
+      "category": "ai",
+      "lang": "TypeScript",
+      "desc": "Production-ready TypeScript AI agent & tool-calling starter with offline mock mode, tests, Docker, and CI.",
+      "url": "https://github.com/Im044/ts-ai-agent-starter"
+    },
+    {
+      "name": "py-self-learning-agent",
+      "category": "ai",
+      "lang": "Python",
+      "desc": "Zero-dependency Python self-learning AI agent with persistent episodic memory and keyword recall.",
+      "url": "https://github.com/Im044/py-self-learning-agent"
+    },
+    {
+      "name": "server-hardening-security",
+      "category": "soc",
+      "lang": "Shell",
+      "desc": "Automated Linux & server hardening baselines, SSH key enforcement, and firewall security checks.",
+      "url": "https://github.com/Im044/server-hardening-security"
+    },
+    {
+      "name": "intelligent-log-analyzer",
+      "category": "soc",
+      "lang": "Python",
+      "desc": "Automated log parsing and anomaly correlation toolkit for infrastructure and security operations.",
+      "url": "https://github.com/Im044/intelligent-log-analyzer"
+    },
+    {
+      "name": "azure-infrastructure-automation",
+      "category": "it",
+      "lang": "PowerShell",
+      "desc": "Azure & hybrid identity automation scripts for provisioning, auditing, and compliance.",
+      "url": "https://github.com/Im044/azure-infrastructure-automation"
+    }
+  ],
+  "education": [
+    { "degree": "Master of Business Administration (MBA)", "school": "Apoorva Institute of Management and Science, Hyderabad", "year": "2024", "focus": "Operations & Information Systems Management" },
+    { "degree": "Bachelor of Commerce (B.Com)", "school": "Trinity Degree College, Telangana", "year": "2021", "focus": "Business Computing & Commercial Systems" }
+  ],
+  "certifications": [
+    "Enhance Endpoint Security with Microsoft Intune & Security Copilot (Microsoft)",
+    "Manage Microsoft Entra Application Access (Microsoft)",
+    "Cisco Networking Basics (Cisco)",
+    "Windows Server Administration (AD DS & GPO)",
+    "Network+ Essentials (CompTIA Curriculum)",
+    "Cybersecurity Fundamentals",
+    "Mastering the Art of Prompt Engineering (AlmaBetter)",
+    "Generative AI Integration (AlmaBetter)"
+  ]
+}
