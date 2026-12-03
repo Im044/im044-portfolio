@@ -3,131 +3,210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohd Muffasil (@Im044) — Senior IT Systems, SOC L2 & AI Engineer</title>
+  <title>Muhammed Muffasil (@Im044) — SOC L2, Cloud IT &amp; AI Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="contour-bg" aria-hidden="true"></div>
+  <!-- Preloader (6minded light surface + % counter) -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-box">
+      <div class="preloader-brand">Im044</div>
+      <div id="preloaderPct" class="preloader-pct">0%</div>
+      <div class="preloader-sub">SOC L2 · Enterprise IT · Autonomous AI</div>
+    </div>
+  </div>
 
-  <div class="layout">
-    <!-- Left Sticky Profile Rail -->
-    <aside class="profile-rail">
-      <div class="rail-card">
-        <div class="avatar-row">
-          <div class="avatar">MM</div>
-          <span class="status-badge"><span class="dot"></span> Available</span>
-        </div>
+  <!-- 3-Column Architectural Hairline Grid -->
+  <div class="arch-grid" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
 
-        <h1 class="rail-name">MOHD MUFFASIL</h1>
-        <p class="rail-role">Senior IT Support Specialist · SOC Analyst L2 · AI Automation</p>
-        <p class="rail-loc">Hyderabad, Telangana, India</p>
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo-mark">Im044<span>.</span></a>
 
-        <div class="rail-actions">
-          <a href="mailto:mdmufasil893@gmail.com" class="btn-primary">Email Me</a>
-          <button id="copyEmailBtn" class="btn-ghost">Copy Email</button>
-          <button id="copyPhoneBtn" class="btn-ghost">Copy +91 8897860250</button>
-          <button id="printBtn" class="btn-ghost">Save PDF Resume</button>
-        </div>
+      <nav class="slash-nav" aria-label="Primary navigation">
+        <a href="#journey">Capabilities</a><span class="slash">/</span>
+        <a href="#services">SOC &amp; IT</a><span class="slash">/</span>
+        <a href="#experience">Experience</a><span class="slash">/</span>
+        <a href="#projects">Projects</a><span class="slash">/</span>
+        <a href="#accordion">Credentials</a><span class="slash">/</span>
+      </nav>
 
-        <nav class="rail-nav" aria-label="Quick sections">
-          <a href="#overview">Overview</a>
-          <a href="#soc-lab">SOC L2 Triage</a>
-          <a href="#skills">Tech Stack</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">GitHub Repos</a>
-          <a href="#credentials">Certifications</a>
-        </nav>
+      <div class="header-right">
+        <button id="printBtn" class="icon-pill" title="Save Resume PDF">PDF</button>
+        <button id="openTerminalBtn" class="icon-pill" title="Open Terminal (Ctrl+K)">CLI</button>
+        <a href="#contact" class="btn-white-pill">Contact Me</a>
+      </div>
+    </div>
+  </header>
 
-        <div class="rail-links">
-          <a href="https://github.com/Im044" target="_blank" rel="noreferrer">GitHub (@Im044) ↗</a>
-          <a href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Im044/im044-portfolio" target="_blank" rel="noreferrer">Fork Template ↗</a>
+  <main id="top">
+    <!-- 1. Hero (Dark #050212) -->
+    <section class="band-dark hero-section">
+      <div class="wrap hero-inner" data-reveal>
+        <p class="hero-intro-pill">Hi, I'm <strong>Muhammed Muffasil</strong> (@Im044) • Senior IT Systems Admin, SOC Analyst L2 &amp; AI Builder • Hyderabad, India</p>
+        <h1 class="hero-h1">
+          <span class="c-cyan">SOC L2</span>, <span class="c-purple">Cloud IT</span>, <span class="c-lime">AI Agents</span>
+          in sync. <em>On purpose.</em>
+        </h1>
+        <p id="heroSummary" class="hero-sub"></p>
+        <div class="pill-cta-group">
+          <a href="#projects" class="btn-white-pill lg">Explore 47+ Repos</a>
+          <a href="#projects" class="circle-arrow" aria-label="Explore projects">→</a>
+          <a href="#services" class="btn-dark-pill lg">Live SOC Simulator</a>
         </div>
       </div>
-    </aside>
 
-    <!-- Right Bento Grid -->
-    <main class="bento-main">
-      <!-- Overview + KPIs -->
-      <section id="overview" class="bento-card span-2">
-        <div class="intro-banner">
-          <div class="card-kicker">HELLO, I'M MUHAMMED MUFFASIL (@IM044)</div>
-          <p class="intro-lead">
-            I'm a <strong>Senior IT Support Specialist, Systems Administrator &amp; SOC Analyst L2</strong> based in
-            Hyderabad, India, with 4+ years of hands-on enterprise experience securing Microsoft 365, Entra ID, Intune,
-            and AWS infrastructure—and building local-first AI &amp; automation tools that cut manual escalations.
+      <!-- 2. Interactive Multi-Curve Wave Chart -->
+      <div id="journey" class="wrap chart-section" data-reveal>
+        <div class="chart-head">
+          <span class="micro-label">OPERATIONAL MATURITY CURVE</span>
+          <div class="wave-toggles">
+            <button class="wave-pill active" data-wave="soc" style="--wc:#00B4D8">SOC L2 Defense</button>
+            <button class="wave-pill active" data-wave="it" style="--wc:#7B4DFF">IT &amp; Cloud</button>
+            <button class="wave-pill active" data-wave="ai" style="--wc:#7ED321">AI Automation</button>
+            <button class="wave-pill active" data-wave="aiLine" style="--wc:#FFFFFF">AI Utilization 2026</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="waveChart" height="280"></canvas>
+        </div>
+        <div class="phase-labels">
+          <span>01. Detection</span>
+          <span>02. Triage</span>
+          <span>03. Containment</span>
+          <span>04. Automation</span>
+          <span>05. Resilience</span>
+        </div>
+      </div>
+
+      <!-- 3. Count-Up KPI Strip -->
+      <div class="wrap kpi-strip" data-reveal>
+        <div class="kpi-item">
+          <div class="kpi-num"><span class="count-up" data-target="98">0</span>%+</div>
+          <div class="kpi-lbl">Enterprise SLA Compliance</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num"><span class="count-up" data-target="47">0</span>+</div>
+          <div class="kpi-lbl">Public GitHub Repositories</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num"><span class="count-up" data-target="30">0</span>%+</div>
+          <div class="kpi-lbl">Onsite Interventions Reduced</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Alternating Service Showcase (Light -> Dark -> Light) -->
+    <section id="services" class="band-light intro-band">
+      <div class="wrap" data-reveal>
+        <span class="micro-label dark">INTEGRATED CAPABILITIES</span>
+        <h2 class="section-h2 dark">Do what you wouldn't <em>dare</em> without automation.</h2>
+      </div>
+    </section>
+
+    <!-- Card 1: SOC L2 (Light) -->
+    <section class="band-light card-band">
+      <div class="wrap two-col-split" data-reveal>
+        <div>
+          <h3 class="pillar-h3 c-cyan">SOC L2 &amp; Endpoint Defense</h3>
+          <p class="body-copy dark">
+            Tier-2 incident triage, root-cause forensics, and endpoint hardening across Microsoft Defender for Endpoint,
+            Sophos Central, Zorus Security, MFA &amp; Conditional Access.
           </p>
+          <ul class="arrow-links dark">
+            <li><span>Microsoft Defender &amp; Sysmon Triage</span> <span>→</span></li>
+            <li><span>MITRE ATT&amp;CK Alert Correlation</span> <span>→</span></li>
+            <li><span>Identity &amp; Kerberos/NTLM Investigation</span> <span>→</span></li>
+          </ul>
         </div>
-        <h2 class="hero-title">Enterprise IT Governance, SOC L2 Defense &amp; Autonomous AI.</h2>
-        <p id="heroSummary" class="muted"></p>
-        <div id="metricsGrid" class="kpi-grid"></div>
-      </section>
-
-      <!-- Live SOC L2 Simulator (NIST / MITRE) -->
-      <section id="soc-lab" class="bento-card">
-        <div class="card-kicker">LIVE PLAYBOOK • NIST &amp; MITRE ATT&amp;CK</div>
-        <h3>SOC L2 Alert Triage Simulator</h3>
-        <div class="tab-row">
-          <button class="tab-btn active" data-sim="powershell">T1059.001 PowerShell</button>
-          <button class="tab-btn" data-sim="bruteforce">T1110 Brute Force</button>
-          <button class="tab-btn" data-sim="exfil">T1041 C2 Exfil</button>
+        <div class="interactive-widget dark-box">
+          <div class="widget-bar">
+            <span class="micro-label">LIVE SOC L2 TRIAGE SIMULATOR</span>
+          </div>
+          <div class="sim-buttons">
+            <button class="sim-btn active" data-sim="powershell">T1059.001 PowerShell</button>
+            <button class="sim-btn" data-sim="bruteforce">T1110 Brute Force</button>
+            <button class="sim-btn" data-sim="exfil">T1041 C2 Exfil</button>
+          </div>
+          <pre id="simOutput" class="sim-pre"></pre>
         </div>
-        <pre id="simOutput" class="console-box"></pre>
-      </section>
+      </div>
+    </section>
 
-      <!-- Interactive CLI -->
-      <section id="terminalSection" class="bento-card">
-        <div class="card-head-row">
+    <!-- Card 2: IT, M365 & Cloud (Dark) -->
+    <section id="experience" class="band-dark card-band">
+      <div class="wrap two-col-split" data-reveal>
+        <div>
+          <h3 class="pillar-h3 c-purple">Enterprise IT, M365 &amp; AWS</h3>
+          <p class="body-copy">
+            4+ years administering Microsoft Entra ID, Active Directory DS &amp; GPOs, Intune MDM/Autopilot,
+            Windows/Linux servers, and custom AWS VPC networking.
+          </p>
+          <ul class="arrow-links">
+            <li><span>Cameo Global • Tier 2 (Jul 2025 – Oct 2026)</span> <span>→</span></li>
+            <li><span>Tech Mahindra • Verizon B2B (Oct 2024 – Jul 2025)</span> <span>→</span></li>
+            <li><span>Foundever • Tech Support (Dec 2022 – Oct 2024)</span> <span>→</span></li>
+          </ul>
+        </div>
+        <div id="experienceList" class="exp-stack"></div>
+      </div>
+    </section>
+
+    <!-- Card 3: AI & Multi-Agent Automation (Light) -->
+    <section class="band-light card-band">
+      <div class="wrap two-col-split" data-reveal>
+        <div>
+          <h3 class="pillar-h3 c-lime-dark">AI Agents &amp; CLI Automation</h3>
+          <p class="body-copy dark">
+            Building local-first AI agents, PowerShell bulk-provisioning scripts, Dockerized microservices,
+            and n8n/ntfy automation workflows that eliminate repetitive escalations.
+          </p>
+          <ul class="arrow-links dark">
+            <li><span>Ollama Local LLMs &amp; Multi-Agent Loops</span> <span>→</span></li>
+            <li><span>PowerShell &amp; Python Infrastructure Scripts</span> <span>→</span></li>
+            <li><span>Docker, CI/CD &amp; GitHub Actions</span> <span>→</span></li>
+          </ul>
+        </div>
+        <div id="terminalSection" class="interactive-widget dark-box">
+          <div class="widget-bar">
+            <span class="micro-label">INTERACTIVE CLI (Ctrl+K)</span>
+            <button id="refreshGithubBtn" class="mini-pill">Sync GitHub</button>
+          </div>
+          <div id="terminalOutput" class="sim-pre term-scroll"></div>
+          <form id="terminalForm" class="term-row">
+            <span>$</span>
+            <input id="terminalInput" type="text" placeholder="help | whoami | skills | soc | projects | contact" autocomplete="off" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Value Prop & Alternating Expandable Accordion -->
+    <section id="accordion" class="band-light intro-band">
+      <div class="wrap" data-reveal>
+        <span class="micro-label dark">INTERVIEW &amp; CREDENTIALS</span>
+        <h2 class="section-h2 dark">A hands-on engineer who <em>automates</em> the root cause.</h2>
+      </div>
+      <div id="accordionList" class="accordion-wrap"></div>
+    </section>
+
+    <!-- 6. Live GitHub Projects (Dark) -->
+    <section id="projects" class="band-dark projects-band">
+      <div class="wrap" data-reveal>
+        <div class="projects-top">
           <div>
-            <div class="card-kicker">INTERACTIVE TERMINAL (Ctrl+K)</div>
-            <h3>Query Profile &amp; Live GitHub</h3>
+            <span class="micro-label">OPEN-SOURCE &amp; AI LAB</span>
+            <h2 class="section-h2">Real code. <em>Real results.</em> <span id="repoCountBadge" class="c-cyan"></span></h2>
           </div>
-          <button id="refreshGithubBtn" class="mini-btn">Sync GitHub</button>
-        </div>
-        <div id="terminalOutput" class="console-box term-scroll"></div>
-        <form id="terminalForm" class="term-input-bar">
-          <span>$</span>
-          <input id="terminalInput" type="text" placeholder="help | whoami | skills | soc | projects | contact" autocomplete="off" />
-        </form>
-      </section>
-
-      <!-- Tech Stack -->
-      <section id="skills" class="bento-card span-2">
-        <div class="card-head-row">
-          <div>
-            <div class="card-kicker">CORE TECHNICAL COMPETENCIES</div>
-            <h3>Infrastructure, Security &amp; Automation Stack</h3>
-          </div>
-          <div class="filter-pills" data-target="skills">
-            <button class="pill active" data-filter="all">All</button>
-            <button class="pill" data-filter="soc">SOC &amp; Security</button>
-            <button class="pill" data-filter="it">M365, Entra &amp; Cloud</button>
-            <button class="pill" data-filter="ai">AI &amp; DevOps</button>
-          </div>
-        </div>
-        <div id="skillsGrid" class="skills-grid"></div>
-      </section>
-
-      <!-- Experience -->
-      <section id="experience" class="bento-card span-2">
-        <div class="card-kicker">ENTERPRISE TRACK RECORD</div>
-        <h3>Professional Experience</h3>
-        <div id="experienceList" class="exp-list-wrap"></div>
-      </section>
-
-      <!-- GitHub Projects -->
-      <section id="projects" class="bento-card span-2">
-        <div class="card-head-row">
-          <div>
-            <div class="card-kicker">OPEN-SOURCE REPOSITORIES</div>
-            <h3>Live GitHub Projects <span id="repoCountBadge" class="accent-txt"></span></h3>
-          </div>
-          <div class="proj-controls">
+          <div class="project-controls">
             <input id="repoSearch" type="search" placeholder="Search repos..." />
-            <div class="filter-pills" data-target="projects">
+            <div class="filter-pills">
               <button class="pill active" data-filter="all">All</button>
               <button class="pill" data-filter="soc">SOC</button>
               <button class="pill" data-filter="ai">AI</button>
@@ -135,23 +214,60 @@
             </div>
           </div>
         </div>
-        <div id="projectsGrid" class="repos-grid"></div>
-      </section>
+        <div id="projectsGrid" class="three-col-cards"></div>
+      </div>
+    </section>
 
-      <!-- Education & Certifications -->
-      <section id="credentials" class="bento-card">
-        <div class="card-kicker">ACADEMIC BACKGROUND</div>
-        <h3>Education</h3>
-        <div id="educationList" class="edu-list"></div>
-      </section>
+    <!-- 7. Rounded Light Contact Card + Ambient Glow Footer -->
+    <section id="contact" class="band-dark contact-band">
+      <div class="wrap" data-reveal>
+        <div class="contact-card">
+          <div>
+            <span class="micro-label dark">AVAILABLE FOR FULL-TIME &amp; CONSULTING</span>
+            <h2 class="section-h2 dark">Start with a question. <em>Leave with a plan.</em></h2>
+            <ul class="check-list">
+              <li>✓ 4+ years enterprise IT, Entra ID, M365 &amp; SOC L2 triage</li>
+              <li>✓ 98%+ SLA track record &amp; white-glove executive support</li>
+              <li>✓ Immediate availability — Hyderabad, Hybrid, or Remote</li>
+            </ul>
+          </div>
+          <div class="contact-actions">
+            <div class="contact-field"><span>Email</span><strong>mdmufasil893@gmail.com</strong></div>
+            <div class="contact-field"><span>Phone</span><strong>+91 8897860250</strong></div>
+            <div class="pill-cta-group">
+              <button id="copyEmailBtn" class="btn-dark-pill lg">Copy Email</button>
+              <button id="copyPhoneBtn" class="btn-dark-pill lg">Copy Phone</button>
+              <a href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer" class="btn-dark-pill lg">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      <section class="bento-card">
-        <div class="card-kicker">VERIFIED CREDENTIALS</div>
-        <h3>Certifications</h3>
-        <ul id="certsList" class="certs-list"></ul>
-      </section>
-    </main>
-  </div>
+  <!-- Dark Footer with Ambient Radial Glow -->
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="logo-mark">Im044<span>.</span></div>
+        <p class="footer-note">Muhammed Muffasil — SOC Analyst L2, Senior IT Systems Administrator &amp; AI Automation Builder.</p>
+      </div>
+      <div>
+        <div class="micro-label">NAVIGATION</div>
+        <a href="#journey">Maturity Curve</a>
+        <a href="#services">SOC L2 Simulator</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">GitHub Projects</a>
+      </div>
+      <div>
+        <div class="micro-label">CONNECT</div>
+        <a href="https://github.com/Im044" target="_blank" rel="noreferrer">GitHub (@Im044) ↗</a>
+        <a href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/Im044/im044-portfolio" target="_blank" rel="noreferrer">Fork This Template ↗</a>
+      </div>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
