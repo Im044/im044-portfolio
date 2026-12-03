@@ -4,154 +4,225 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammed Muffasil (@Im044) — SOC L2, IT Systems & AI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@200;300;400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="mono-label">SOC-044 // HYDERABAD → GLOBAL OPS</div>
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
+      <div class="mono-label" id="preloaderPct">100% · ONLINE.</div>
+    </div>
+  </div>
+
+  <!-- 3D Wireframe Canvas Backdrop -->
+  <canvas id="wireframeCanvas" aria-hidden="true"></canvas>
   <div id="spotlight" class="spotlight" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">&gt;_ <span>Im044</span></a>
-      <nav class="nav-links">
-        <a href="#interview">Interview Live</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#credentials">Certs</a>
-      </nav>
-      <div class="top-actions">
-        <button id="printBtn" class="mini-btn" title="Print or Save as PDF">Save PDF</button>
-        <button id="openTerminalBtn" class="cmd-btn" title="Open Interactive Terminal (Ctrl+K)">
-          <span>Terminal</span> <kbd>Ctrl+K</kbd>
-        </button>
-      </div>
+  <!-- Top Persistent HUD -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <a href="#station-1" class="monogram">
+        <span class="mono-num">044</span>
+        <span class="mono-name">MUHAMMED MUFFASIL</span>
+      </a>
+    </div>
+
+    <div class="hud-telemetry" aria-label="Live telemetry">
+      <span class="telem-dot"></span>
+      <span>SOC-044 · HYD</span>
+      <span class="sep">|</span>
+      <span id="telemStation">01 DISPATCH</span>
+      <span class="sep">|</span>
+      <span id="telemProgress">0%</span>
+      <span class="sep">|</span>
+      <span id="telemClock">--:--:--</span>
+    </div>
+
+    <div class="hud-actions">
+      <button id="openTerminalBtn" class="hud-btn" title="Open Interactive Terminal (Ctrl+K)">
+        TERMINAL <kbd>Ctrl+K</kbd>
+      </button>
+      <button id="printBtn" class="hud-btn" title="Print or Save PDF">SAVE PDF</button>
+      <a href="#station-7" class="hud-btn skip-btn">SKIP TO HIRE ↓</a>
+      <a href="mailto:mdmufasil893@gmail.com" class="hud-btn cta-gold">CONTACT ↗</a>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Hero Bento -->
-    <section class="hero bento-card glow-card">
-      <div class="hero-top-row">
-        <div class="status-pill"><span class="dot"></span> Open to SOC L2 • Senior IT Systems • AI Automation</div>
-        <span class="loc-badge">Hyderabad, India • Immediate Joiner</span>
+  <!-- Main 7-Station Narrative -->
+  <main id="mainContent" class="stations-wrap">
+    <!-- Station 01: Dispatch / Hero -->
+    <section id="station-1" class="station" data-station="0" data-accent="#f0c48a">
+      <div class="station-card hero-card">
+        <div class="split-flap-board">
+          <div class="flap-cell"><span class="flap-lbl">UNIT</span><strong class="flap-val">IM-044</strong></div>
+          <div class="flap-cell"><span class="flap-lbl">CLEARANCE</span><strong class="flap-val">SOC L2 / T2</strong></div>
+          <div class="flap-cell"><span class="flap-lbl">SLA RECORD</span><strong class="flap-val">98%+</strong></div>
+          <div class="flap-cell"><span class="flap-lbl">STATUS</span><strong class="flap-val status-ok">READY</strong></div>
+        </div>
+
+        <h1 class="editorial-h1">Defense, Systems &amp; Autonomous AI.</h1>
+        <p class="typing-line"><span id="typingRole"></span><span class="cursor">_</span></p>
+        <p id="heroSummary" class="lead-copy"></p>
+
+        <div id="metricsGrid" class="metrics-grid"></div>
+
+        <div class="station-footer-row">
+          <div class="cta-row">
+            <a id="githubLink" href="https://github.com/Im044" target="_blank" rel="noreferrer" class="btn-outline gold">GITHUB (@IM044) ↗</a>
+            <a id="linkedinLink" href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer" class="btn-outline">LINKEDIN ↗</a>
+            <button id="copyEmailBtn" class="btn-outline">COPY EMAIL</button>
+            <button id="copyPhoneBtn" class="btn-outline">COPY PHONE</button>
+          </div>
+          <span class="scroll-cue">SCROLL TO TRAVEL ↓</span>
+        </div>
       </div>
-
-      <h1 id="heroName">MOHD MUFFASIL</h1>
-      <p class="typing-line"><span id="typingRole"></span><span class="cursor">|</span></p>
-      <p id="heroSummary" class="summary"></p>
-
-      <div class="hero-actions">
-        <a id="githubLink" href="https://github.com/Im044" target="_blank" rel="noreferrer" class="btn primary">GitHub (@Im044)</a>
-        <a id="linkedinLink" href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer" class="btn secondary">LinkedIn</a>
-        <button id="copyEmailBtn" class="btn secondary">Copy Email</button>
-        <button id="copyPhoneBtn" class="btn secondary">Copy Phone</button>
-      </div>
-
-      <div id="metricsGrid" class="metrics-grid"></div>
     </section>
 
-    <!-- Interview Live Showcase (Recruiter Pitch + SOC L2 Simulator) -->
-    <section id="interview" class="section two-col">
-      <article class="bento-card glow-card">
-        <div class="card-badge">INTERVIEW BRIEFING</div>
-        <h2>60-Second Recruiter Pitch</h2>
-        <p class="muted-text">
-          Enterprise IT &amp; SOC L2 specialist with <strong>4+ years</strong> resolving complex Tier-2 escalations at
-          <strong>98%+ SLA</strong>. I combine hands-on <strong>Microsoft 365 / Entra ID / Intune / Defender</strong> governance
-          with <strong>Python, PowerShell &amp; local-first AI agents</strong> to automate triage, cut onsite interventions by
-          <strong>30%+</strong>, and harden Windows, Linux, and AWS VPC infrastructure.
-        </p>
-        <div class="qa-tabs">
-          <button class="qa-btn active" data-qa="strength">Core Strength</button>
-          <button class="qa-btn" data-qa="impact">Biggest Impact</button>
-          <button class="qa-btn" data-qa="stack">Why Hire Me</button>
+    <!-- Station 02: SOC L2 Live Alert Triage -->
+    <section id="station-2" class="station" data-station="1" data-accent="#fb7185">
+      <div class="station-card">
+        <div class="station-tag" style="--st:#fb7185">02 · SOC L2 OPERATIONS</div>
+        <h2 class="editorial-h2">Threats triaged before impact.</h2>
+        <p class="lead-copy">Interactive Tier-2 Incident Playbook — click an incoming alert to inspect live detection, MITRE ATT&amp;CK mapping, and containment:</p>
+        <div class="cap-pills">
+          <span>MICROSOFT DEFENDER</span><span>SOPHOS CENTRAL</span><span>ZORUS SECURITY</span><span>MITRE ATT&amp;CK</span>
         </div>
-        <div id="qaAnswer" class="qa-answer"></div>
-      </article>
-
-      <article class="bento-card glow-card">
-        <div class="card-badge">LIVE DEMO</div>
-        <h2>SOC L2 Alert Triage Simulator</h2>
-        <p class="muted-text">Click an incoming alert to preview my live Tier-2 investigation &amp; containment playbook:</p>
         <div class="sim-buttons">
-          <button class="sim-btn active" data-sim="powershell">T1059.001 PowerShell</button>
-          <button class="sim-btn" data-sim="bruteforce">T1110 Brute Force</button>
-          <button class="sim-btn" data-sim="exfil">T1041 C2 Exfil</button>
+          <button class="sim-btn active" data-sim="powershell">T1059.001 POWERSHELL</button>
+          <button class="sim-btn" data-sim="bruteforce">T1110 BRUTE FORCE</button>
+          <button class="sim-btn" data-sim="exfil">T1041 C2 EXFIL</button>
         </div>
-        <div id="simOutput" class="sim-box"></div>
-      </article>
-    </section>
-
-    <!-- Interactive Terminal Widget -->
-    <section id="terminalSection" class="bento-card terminal-card">
-      <div class="terminal-header">
-        <div class="lights"><span></span><span></span><span></span></div>
-        <span class="term-title">im044@soc-ai-workstation:~ (type 'help')</span>
-        <button id="refreshGithubBtn" class="mini-btn">Sync Live GitHub</button>
+        <pre id="simOutput" class="sim-box"></pre>
       </div>
-      <div id="terminalOutput" class="terminal-output"></div>
-      <form id="terminalForm" class="terminal-input-row">
-        <span class="prompt">$</span>
-        <input id="terminalInput" type="text" placeholder="Try: help, whoami, soc, projects, experience, contact..." autocomplete="off" />
-      </form>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="section">
-      <div class="section-head">
-        <h2>Core Expertise &amp; Tech Stack</h2>
+    <!-- Station 03: Identity & M365 -->
+    <section id="station-3" class="station" data-station="2" data-accent="#38bdf8">
+      <div class="station-card">
+        <div class="station-tag" style="--st:#38bdf8">03 · IDENTITY &amp; M365 GOVERNANCE</div>
+        <h2 class="editorial-h2">Zero-trust identity at enterprise scale.</h2>
+        <p class="lead-copy">Filter my technical stack across Security, Enterprise IT/Cloud, and AI Automation:</p>
         <div class="filter-pills" data-target="skills">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="soc">SOC &amp; Security</button>
-          <button class="pill" data-filter="it">IT, M365 &amp; Cloud</button>
-          <button class="pill" data-filter="ai">AI &amp; DevOps</button>
+          <button class="pill active" data-filter="all">ALL</button>
+          <button class="pill" data-filter="soc">SOC &amp; SECURITY</button>
+          <button class="pill" data-filter="it">IT, M365 &amp; CLOUD</button>
+          <button class="pill" data-filter="ai">AI &amp; DEVOPS</button>
         </div>
+        <div id="skillsGrid" class="three-col"></div>
       </div>
-      <div id="skillsGrid" class="three-col"></div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <div class="section-head">
-        <h2>Professional Experience</h2>
+    <!-- Station 04: Enterprise Experience -->
+    <section id="station-4" class="station" data-station="3" data-accent="#34d399">
+      <div class="station-card">
+        <div class="station-tag" style="--st:#34d399">04 · ENTERPRISE TRACK RECORD</div>
+        <h2 class="editorial-h2">Four years of 98%+ SLA delivery.</h2>
+        <div id="experienceList" class="timeline"></div>
       </div>
-      <div id="experienceList" class="timeline"></div>
     </section>
 
-    <!-- GitHub Projects -->
-    <section id="projects" class="section">
-      <div class="section-head">
-        <h2>GitHub Repositories <span id="repoCountBadge" class="count-badge"></span></h2>
-        <div class="project-controls">
-          <input id="repoSearch" type="search" placeholder="Search repos..." />
-          <div class="filter-pills" data-target="projects">
-            <button class="pill active" data-filter="all">All</button>
-            <button class="pill" data-filter="soc">SOC</button>
-            <button class="pill" data-filter="ai">AI</button>
-            <button class="pill" data-filter="it">IT/Cloud</button>
+    <!-- Station 05: Interview Briefing & Terminal -->
+    <section id="station-5" class="station" data-station="4" data-accent="#a78bfa">
+      <div class="station-card">
+        <div class="station-tag" style="--st:#a78bfa">05 · INTERVIEW LIVE BRIEFING</div>
+        <h2 class="editorial-h2">Ask the engineer directly.</h2>
+        <div class="two-col">
+          <div class="inner-panel">
+            <h3>60-Second Recruiter Pitch</h3>
+            <div class="qa-tabs">
+              <button class="qa-btn active" data-qa="strength">CORE STRENGTH</button>
+              <button class="qa-btn" data-qa="impact">BIGGEST IMPACT</button>
+              <button class="qa-btn" data-qa="stack">WHY HIRE ME</button>
+            </div>
+            <div id="qaAnswer" class="qa-answer"></div>
+          </div>
+
+          <div id="terminalSection" class="terminal-card">
+            <div class="terminal-header">
+              <div class="lights"><span></span><span></span><span></span></div>
+              <span class="term-title">im044@workstation:~</span>
+              <button id="refreshGithubBtn" class="mini-btn">SYNC GITHUB</button>
+            </div>
+            <div id="terminalOutput" class="terminal-output"></div>
+            <form id="terminalForm" class="terminal-input-row">
+              <span class="prompt">$</span>
+              <input id="terminalInput" type="text" placeholder="help | whoami | soc | projects | contact" autocomplete="off" />
+            </form>
           </div>
         </div>
       </div>
-      <div id="projectsGrid" class="three-col"></div>
     </section>
 
-    <!-- Education & Certifications -->
-    <section id="credentials" class="section two-col">
-      <div class="bento-card glow-card">
-        <h3>Education</h3>
-        <div id="educationList" class="stack-list"></div>
+    <!-- Station 06: Live GitHub Projects -->
+    <section id="station-6" class="station" data-station="5" data-accent="#fb923c">
+      <div class="station-card">
+        <div class="station-tag" style="--st:#fb923c">06 · OPEN-SOURCE &amp; AI LAB</div>
+        <div class="section-head">
+          <h2 class="editorial-h2">Production code, live from GitHub <span id="repoCountBadge" class="count-badge"></span></h2>
+          <div class="project-controls">
+            <input id="repoSearch" type="search" placeholder="Search repos..." />
+            <div class="filter-pills" data-target="projects">
+              <button class="pill active" data-filter="all">ALL</button>
+              <button class="pill" data-filter="soc">SOC</button>
+              <button class="pill" data-filter="ai">AI</button>
+              <button class="pill" data-filter="it">IT/CLOUD</button>
+            </div>
+          </div>
+        </div>
+        <div id="projectsGrid" class="three-col"></div>
       </div>
-      <div class="bento-card glow-card">
-        <h3>Professional Certifications</h3>
-        <ul id="certsList" class="certs-list"></ul>
+    </section>
+
+    <!-- Station 07: Arrival / Credentials & Hire -->
+    <section id="station-7" class="station" data-station="6" data-accent="#f0c48a">
+      <div class="station-card">
+        <div class="split-flap-board">
+          <div class="flap-cell"><span class="flap-lbl">DESTINATION</span><strong class="flap-val">YOUR TEAM</strong></div>
+          <div class="flap-cell"><span class="flap-lbl">LOCATION</span><strong class="flap-val">HYDERABAD / REMOTE</strong></div>
+          <div class="flap-cell"><span class="flap-lbl">ARRIVAL</span><strong class="flap-val status-ok">ON TIME</strong></div>
+        </div>
+
+        <h2 class="editorial-h2">Credentials &amp; Direct Dispatch.</h2>
+        <div class="two-col">
+          <div class="inner-panel">
+            <h3>Education</h3>
+            <div id="educationList" class="stack-list"></div>
+          </div>
+          <div class="inner-panel">
+            <h3>Certifications (Microsoft, Cisco, CompTIA, AI)</h3>
+            <ul id="certsList" class="certs-list"></ul>
+          </div>
+        </div>
+
+        <div class="station-footer-row" style="margin-top: 22px;">
+          <div class="cta-row">
+            <a href="mailto:mdmufasil893@gmail.com" class="btn-outline gold">EMAIL: MDMUFASIL893@GMAIL.COM ↗</a>
+            <a href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer" class="btn-outline">LINKEDIN ↗</a>
+            <a href="https://github.com/Im044/im044-portfolio" target="_blank" rel="noreferrer" class="btn-outline">FORK THIS TEMPLATE ↗</a>
+          </div>
+          <a href="#station-1" class="btn-outline">RETURN TO START ↑</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <p>Built by <strong>Muhammed Muffasil</strong> (@Im044) • Forkable Portfolio Template</p>
-  </footer>
+  <!-- Persistent Bottom 7-Station Timeline -->
+  <nav class="hud-bottom" aria-label="Station navigation">
+    <div class="timeline-track">
+      <button class="st-node active" data-target="station-1" style="--node-c:#f0c48a"><span class="st-num">01</span><span class="st-lbl">DISPATCH</span></button>
+      <button class="st-node" data-target="station-2" style="--node-c:#fb7185"><span class="st-num">02</span><span class="st-lbl">SOC L2</span></button>
+      <button class="st-node" data-target="station-3" style="--node-c:#38bdf8"><span class="st-num">03</span><span class="st-lbl">IDENTITY</span></button>
+      <button class="st-node" data-target="station-4" style="--node-c:#34d399"><span class="st-num">04</span><span class="st-lbl">EXPERIENCE</span></button>
+      <button class="st-node" data-target="station-5" style="--node-c:#a78bfa"><span class="st-num">05</span><span class="st-lbl">INTERVIEW</span></button>
+      <button class="st-node" data-target="station-6" style="--node-c:#fb923c"><span class="st-num">06</span><span class="st-lbl">PROJECTS</span></button>
+      <button class="st-node" data-target="station-7" style="--node-c:#f0c48a"><span class="st-num">07</span><span class="st-lbl">ARRIVAL</span></button>
+    </div>
+  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>

@@ -7,6 +7,16 @@ const termOut = document.getElementById("terminalOutput");
 const termInput = document.getElementById("terminalInput");
 const toastEl = document.getElementById("toast");
 
+const STATION_LABELS = [
+  "01 DISPATCH",
+  "02 SOC L2",
+  "03 IDENTITY",
+  "04 EXPERIENCE",
+  "05 INTERVIEW",
+  "06 PROJECTS",
+  "07 ARRIVAL"
+];
+
 const QA_ANSWERS = {
   strength:
     "Tier-2 Incident & Identity Specialist: I diagnose complex Entra ID / AD DS Kerberos/NTLM, Intune MDM, Defender, and AWS VPC issues under strict 98%+ SLAs—and write PowerShell/Python automation so repeat tickets disappear.",
@@ -48,11 +58,118 @@ function appendTerminal(text) {
   termOut.scrollTop = termOut.scrollHeight;
 }
 
+function initWireframeCanvas() {
+  const canvas = document.getElementById("wireframeCanvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const nodes = Array.from({ length: 42 }, (_, i) => ({
+    x: ((i % 7) - 3) * 260,
+    y: (Math.sin(i * 1.7) * 140) - 40,
+    z: (Math.floor(i / 7) * 320) + 120,
+    size: 16 + (i % 4) * 10
+  }));
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollRatio = window.scrollY / maxScroll;
+    const camZ = scrollRatio * 1400;
+    const cx = w * 0.5;
+    const cy = h * 0.52;
+
+    // Perspective grid horizon
+    ctx.strokeStyle = "rgba(240, 196, 138, 0.08)";
+    ctx.lineWidth = 1;
+    for (let i = -8; i <= 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i * 28, cy + 40);
+      ctx.lineTo(cx + i * 260, h);
+      ctx.stroke();
+    }
+    for (let r = 1; r <= 8; r++) {
+      const y = cy + 40 + (r * r * 6);
+      if (y > h) break;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // Wireframe cyber-nodes
+    for (const n of nodes) {
+      const relZ = ((n.z - camZ) % 1920 + 1920) % 1920 + 80;
+      const scale = 420 / relZ;
+      const px = cx + n.x * scale;
+      const py = cy + n.y * scale;
+      const s = n.size * scale;
+
+      ctx.strokeStyle = `rgba(240, 196, 138, ${Math.min(0.45, scale * 0.35)})`;
+      ctx.strokeRect(px - s, py - s, s * 2, s * 2);
+
+      ctx.fillStyle = `rgba(56, 189, 248, ${Math.min(0.55, scale * 0.4)})`;
+      ctx.beginPath();
+      ctx.arc(px, py - s, Math.max(1.2, 2.5 * scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!reducedMotion) {
+      t += 0.01;
+      requestAnimationFrame(draw);
+    }
+  }
+  draw();
+}
+
+function initTelemetryAndStations() {
+  const clockEl = document.getElementById("telemClock");
+  const progEl = document.getElementById("telemProgress");
+  const stEl = document.getElementById("telemStation");
+  const nodes = Array.from(document.querySelectorAll(".st-node"));
+  const sections = Array.from(document.querySelectorAll(".station"));
+
+  const updateClock = () => {
+    clockEl.textContent = new Date().toLocaleTimeString([], { hour12: false });
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  nodes.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  const onScroll = () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.round((window.scrollY / maxScroll) * 100);
+    progEl.textContent = `${pct}%`;
+
+    let activeIdx = 0;
+    sections.forEach((sec, idx) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.42) activeIdx = idx;
+    });
+    stEl.textContent = STATION_LABELS[activeIdx] || STATION_LABELS[0];
+    nodes.forEach((n, i) => n.classList.toggle("active", i === activeIdx));
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
 function startTypingRoles() {
   const roles = [
-    "SOC Analyst L2 — Threat Triage & Incident Response",
-    "Senior IT Systems Admin — M365, Entra ID, Intune & AWS",
-    "AI & Multi-Agent Builder — Python, TypeScript & Ollama"
+    "SOC ANALYST L2 // THREAT TRIAGE & INCIDENT RESPONSE",
+    "SENIOR IT SYSTEMS ADMIN // M365, ENTRA ID, INTUNE & AWS",
+    "AI & MULTI-AGENT BUILDER // PYTHON, TYPESCRIPT & OLLAMA"
   ];
   const el = document.getElementById("typingRole");
   let idx = 0;
@@ -65,19 +182,19 @@ function startTypingRoles() {
       el.textContent = current.slice(0, ++charIdx);
       if (charIdx === current.length) {
         deleting = true;
-        setTimeout(tick, 1800);
+        setTimeout(tick, 1700);
         return;
       }
-      setTimeout(tick, 38);
+      setTimeout(tick, 34);
     } else {
       el.textContent = current.slice(0, --charIdx);
       if (charIdx === 0) {
         deleting = false;
         idx = (idx + 1) % roles.length;
-        setTimeout(tick, 300);
+        setTimeout(tick, 280);
         return;
       }
-      setTimeout(tick, 20);
+      setTimeout(tick, 18);
     }
   }
   tick();
@@ -98,7 +215,7 @@ function renderSkills() {
   grid.innerHTML = cats
     .map(
       (cat) => `
-      <article class="bento-card glow-card">
+      <article class="bento-card">
         <h3>${cat.title}</h3>
         <div class="tag-list">
           ${cat.items.map((item) => `<span class="tag">${item}</span>`).join("")}
@@ -113,7 +230,7 @@ function renderExperience() {
   list.innerHTML = PROFILE.experience
     .map(
       (exp) => `
-      <article class="bento-card glow-card">
+      <article class="bento-card">
         <div class="exp-header">
           <div>
             <h3>${exp.role}</h3>
@@ -146,7 +263,7 @@ function renderProjects() {
   grid.innerHTML = filtered
     .map(
       (r) => `
-      <article class="bento-card glow-card repo-card">
+      <article class="bento-card repo-card">
         <div>
           <a href="${r.url}" target="_blank" rel="noreferrer">${r.name}</a>
           <p>${r.desc || "Open-source engineering & automation project."}</p>
@@ -233,6 +350,9 @@ function handleTerminalCommand(raw) {
 }
 
 async function init() {
+  setTimeout(() => document.getElementById("preloader")?.classList.add("done"), 680);
+  initWireframeCanvas();
+  initTelemetryAndStations();
   startTypingRoles();
 
   const spotlight = document.getElementById("spotlight");
@@ -244,7 +364,6 @@ async function init() {
   const resp = await fetch("data/profile.json");
   PROFILE = await resp.json();
 
-  document.getElementById("heroName").textContent = PROFILE.name;
   document.getElementById("heroSummary").textContent = PROFILE.summary;
   document.getElementById("githubLink").href = PROFILE.github;
   document.getElementById("linkedinLink").href = PROFILE.linkedin;
@@ -273,7 +392,6 @@ async function init() {
     .map((c) => `<li>${c}</li>`)
     .join("");
 
-  // Interview Q&A & SOC Simulator defaults
   document.getElementById("qaAnswer").textContent = QA_ANSWERS.strength;
   document.getElementById("simOutput").textContent = SIM_SCENARIOS.powershell;
 
