@@ -165,11 +165,57 @@ body {
   letter-spacing: -0.02em;
 }
 .hero-serif sup { font-family: "IBM Plex Mono", monospace; font-size: 0.28em; vertical-align: super; }
-.hl { padding: 0 6px; border-bottom: 2px solid var(--ink); }
-.hl.lime { background: var(--lime); }
-.hl.blush { background: var(--blush); }
-.hl.magenta { background: #e879f9; }
-.hl.green { background: var(--green); }
+.hl {
+  position: relative;
+  display: inline-block;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--ink);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hl.revealed { background-size: 100% 100%; }
+.hl.lime { background-image: linear-gradient(var(--lime), var(--lime)); }
+.hl.blush { background-image: linear-gradient(var(--blush), var(--blush)); }
+.hl.magenta { background-image: linear-gradient(#e879f9, #e879f9); }
+.hl.green { background-image: linear-gradient(var(--green), var(--green)); }
+
+/* Scroll & Entrance Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Arrow & Underline Open Animations */
+.u-link, .btn-black, .repo-title {
+  transition: transform 0.2s ease, letter-spacing 0.2s ease;
+}
+.u-link::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view .u-link::after, .u-link:hover::after {
+  transform: scaleX(1);
+}
+.btn-black:hover, .u-link:hover {
+  transform: translate(2px, -1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hl { background-size: 100% 100%; transition: none; }
+  .blob, .agent-cursor { animation: none; }
+}
 
 .hero-sub { max-width: 720px; font-size: 1.05rem; margin: 0 0 1.6rem; }
 

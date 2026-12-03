@@ -205,6 +205,48 @@ function handleTerminalCommand(raw) {
   appendTerminal(`Unknown command '${cmd}'. Type 'help'.`);
 }
 
+function initAnimations() {
+  // Staggered highlight sweep on hero load
+  const highlights = document.querySelectorAll(".hero-serif .hl");
+  highlights.forEach((el, idx) => {
+    setTimeout(() => el.classList.add("revealed"), 180 + idx * 190);
+  });
+
+  // Scroll-triggered reveal for editorial sections, cards, and FAQ items
+  const targets = document.querySelectorAll(
+    ".editorial-section, .foot-item, .agent-col, .cream-studio, .ascii-card, .faq-item, .repo-card"
+  );
+  targets.forEach((el) => el.classList.add("reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  targets.forEach((el) => observer.observe(el));
+
+  // Auto-play Studio SOC L2 walkthrough until user clicks
+  let userInteracted = false;
+  const keys = ["powershell", "bruteforce", "exfil"];
+  let step = 0;
+  const simBtns = document.querySelectorAll(".sim-btn");
+  simBtns.forEach((b) => b.addEventListener("click", () => { userInteracted = true; }));
+
+  setInterval(() => {
+    if (userInteracted) return;
+    step = (step + 1) % keys.length;
+    const key = keys[step];
+    simBtns.forEach((b) => b.classList.toggle("active", b.dataset.sim === key));
+    document.getElementById("simOutput").textContent = SIM_SCENARIOS[key];
+  }, 4200);
+}
+
 async function init() {
   initFloatingNote();
   const resp = await fetch("data/profile.json");
@@ -216,6 +258,7 @@ async function init() {
   renderExperienceMatrix();
   renderFaqs();
   renderProjects();
+  initAnimations();
 
   document.getElementById("simOutput").textContent = SIM_SCENARIOS.powershell;
   document.querySelectorAll(".sim-btn").forEach((btn) => {
