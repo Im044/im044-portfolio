@@ -2,6 +2,7 @@ let PROFILE = null;
 let ALL_REPOS = [];
 let activeRepoFilter = "all";
 
+const visibleWaves = { soc: true, it: true, ai: true, aiLine: true };
 const termOut = document.getElementById("terminalOutput");
 const termInput = document.getElementById("terminalInput");
 const toastEl = document.getElementById("toast");
@@ -27,22 +28,22 @@ const SIM_SCENARIOS = {
     "3. RCA: Tighten egress policy & update SIEM alert threshold."
 };
 
-const INTERVIEW_FAQS = [
+const ACCORDION_ITEMS = [
   {
-    q: "Tell me about yourself in 60 seconds.",
-    a: "I'm Muhammed Muffasil, an enterprise IT & SOC L2 specialist in Hyderabad with 4+ years of hands-on experience across Microsoft 365, Entra ID, Active Directory, Intune, Defender, Sophos, Zorus, and AWS VPCs. I sustain 98%+ SLA compliance and build PowerShell, Python, and local AI automation that cut onsite interventions by 30%+."
+    title: "60-Second Interview Pitch — Why Hire Muhammed Muffasil?",
+    body: "4+ years of hands-on enterprise IT & SOC L2 experience sustaining 98%+ SLA compliance across Microsoft 365, Entra ID, Active Directory, Intune, Defender, Sophos, Zorus, and AWS VPCs—paired with Python, PowerShell, and local AI automation that cut onsite interventions by 30%+."
   },
   {
-    q: "How do you handle a Tier-2 security or identity incident?",
-    a: "I correlate endpoint telemetry (Defender/Sophos/Sysmon) with identity logs (Entra ID / AD DS Kerberos & NTLM), isolate affected hosts or revoke sessions immediately, perform root-cause analysis, and codify prevention via GPOs, Conditional Access, or Intune compliance policies."
+    title: "Microsoft, Cisco, CompTIA & AI Certifications",
+    body: "Enhance Endpoint Security with Microsoft Intune & Security Copilot (Microsoft) • Manage Microsoft Entra Application Access (Microsoft) • Cisco Networking Basics (Cisco) • Windows Server Administration (AD DS & GPO) • Network+ Essentials • Cybersecurity Fundamentals • Prompt Engineering & Generative AI Integration (AlmaBetter)."
   },
   {
-    q: "What makes your background stand out for SOC L2 or Senior IT?",
-    a: "Most candidates only monitor tickets or only write scripts. I combine 4+ years of production enterprise support (Cameo Global, Tech Mahindra/Verizon B2B, Foundever) with real open-source AI & SOC tooling—including my MITRE ATT&CK triage agent and automated server hardening baselines."
+    title: "Education — MBA (2024) & B.Com (2021)",
+    body: "Master of Business Administration (MBA, 2024) in Operations & Information Systems Management from Apoorva Institute of Management and Science, Hyderabad • Bachelor of Commerce (B.Com, 2021) in Business Computing from Trinity Degree College, Telangana."
   },
   {
-    q: "How can someone fork this portfolio website for themselves?",
-    a: "Click 'Fork This Template' in the footer, edit data/profile.json with your own resume and GitHub handle, enable GitHub Pages (GitHub Actions), and your site deploys automatically in under 2 minutes."
+    title: "Forkable Template — How Anyone Can Reuse This Portfolio",
+    body: "Click 'Fork This Template' in the footer, edit data/profile.json with your own resume and GitHub username, and enable GitHub Pages (GitHub Actions) to deploy your own 6minded-inspired interactive portfolio in 2 minutes."
   }
 ];
 
@@ -57,6 +58,128 @@ function appendTerminal(text) {
   termOut.scrollTop = termOut.scrollHeight;
 }
 
+function runPreloader() {
+  const el = document.getElementById("preloader");
+  const pct = document.getElementById("preloaderPct");
+  let val = 0;
+  const timer = setInterval(() => {
+    val = Math.min(100, val + 20);
+    pct.textContent = `${val}%`;
+    if (val >= 100) {
+      clearInterval(timer);
+      setTimeout(() => el.classList.add("done"), 180);
+    }
+  }, 85);
+}
+
+function drawWaveChart() {
+  const canvas = document.getElementById("waveChart");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = (canvas.width = canvas.parentElement.clientWidth);
+  const h = (canvas.height = 280);
+  ctx.clearRect(0, 0, w, h);
+
+  // Subtle horizontal gridlines
+  ctx.strokeStyle = "rgba(255,255,255,0.06)";
+  ctx.lineWidth = 1;
+  for (let y = 40; y < h; y += 60) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  const drawCurve = (points, color, fillAlpha) => {
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    points.forEach((p, i) => {
+      const x = (i / (points.length - 1)) * w;
+      const y = h - p * (h - 36);
+      if (i === 0) ctx.lineTo(x, y);
+      else {
+        const prevX = ((i - 1) / (points.length - 1)) * w;
+        const prevY = h - points[i - 1] * (h - 36);
+        const cx = (prevX + x) / 2;
+        ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
+      }
+    });
+    ctx.lineTo(w, h);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, fillAlpha);
+    grad.addColorStop(1, "rgba(5,2,18,0)");
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    points.forEach((p, i) => {
+      const x = (i / (points.length - 1)) * w;
+      const y = h - p * (h - 36);
+      if (i === 0) ctx.moveTo(x, y);
+      else {
+        const prevX = ((i - 1) / (points.length - 1)) * w;
+        const prevY = h - points[i - 1] * (h - 36);
+        const cx = (prevX + x) / 2;
+        ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
+      }
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  };
+
+  if (visibleWaves.soc) drawCurve([0.28, 0.52, 0.68, 0.78, 0.9], "#00B4D8", "rgba(0, 180, 216, 0.25)");
+  if (visibleWaves.it) drawCurve([0.42, 0.48, 0.62, 0.74, 0.84], "#7B4DFF", "rgba(123, 77, 255, 0.22)");
+  if (visibleWaves.ai) drawCurve([0.18, 0.34, 0.56, 0.82, 0.94], "#7ED321", "rgba(126, 211, 33, 0.20)");
+
+  if (visibleWaves.aiLine) {
+    const pts = [0.22, 0.38, 0.6, 0.85, 0.96];
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    pts.forEach((p, i) => {
+      const x = (i / (pts.length - 1)) * w;
+      const y = h - p * (h - 36);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function initScrollRevealsAndCounters() {
+  const reveals = document.querySelectorAll("[data-reveal]");
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          e.target.querySelectorAll(".count-up").forEach((numEl) => {
+            if (numEl.dataset.counted) return;
+            numEl.dataset.counted = "1";
+            const target = Number(numEl.dataset.target);
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 24));
+            const t = setInterval(() => {
+              cur = Math.min(target, cur + step);
+              numEl.textContent = String(cur);
+              if (cur >= target) clearInterval(t);
+            }, 24);
+          });
+          obs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  reveals.forEach((el) => obs.observe(el));
+}
+
 function inferCategory(name, desc) {
   const hay = `${name} ${desc || ""}`.toLowerCase();
   if (/soc|security|hardening|triage|log|mitre/.test(hay)) return "soc";
@@ -64,73 +187,38 @@ function inferCategory(name, desc) {
   return "it";
 }
 
-function initFloatingNote() {
-  const note = document.getElementById("floatingNote");
-  const head = document.getElementById("noteHeader");
-  document.getElementById("noteCollapse").addEventListener("click", () => note.classList.toggle("collapsed"));
-  document.getElementById("noteClose").addEventListener("click", () => note.remove());
-
-  let dragging = false, ox = 0, oy = 0;
-  head.addEventListener("mousedown", (e) => {
-    if (e.target.tagName === "BUTTON") return;
-    dragging = true;
-    const rect = note.getBoundingClientRect();
-    ox = e.clientX - rect.left;
-    oy = e.clientY - rect.top;
-    note.style.right = "auto";
-    note.style.bottom = "auto";
-    note.style.left = `${rect.left}px`;
-    note.style.top = `${rect.top}px`;
-  });
-  document.addEventListener("mousemove", (e) => {
-    if (!dragging) return;
-    note.style.left = `${e.clientX - ox}px`;
-    note.style.top = `${e.clientY - oy}px`;
-  });
-  document.addEventListener("mouseup", () => { dragging = false; });
+function renderExperience() {
+  const list = document.getElementById("experienceList");
+  list.innerHTML = PROFILE.experience
+    .map(
+      (e) => `
+      <article class="exp-card">
+        <h4>${e.role}</h4>
+        <div class="exp-meta">${e.company} • ${e.period}</div>
+        <ul>${e.highlights.slice(0, 2).map((h) => `<li>${h}</li>`).join("")}</ul>
+      </article>`
+    )
+    .join("");
 }
 
-function renderExperienceMatrix() {
-  const box = document.getElementById("experienceMatrix");
-  const expCards = PROFILE.experience.map(
-    (e) => `
-    <article class="ascii-card">
-      <pre>+----------------------------------+
-| ${e.role.slice(0, 32).padEnd(32, " ")} |
-| ${e.company.slice(0, 32).padEnd(32, " ")} |
-| ${e.period.slice(0, 32).padEnd(32, " ")} |
-+----------------------------------+</pre>
-      <ul>${e.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
-    </article>`
-  );
-
-  const eduCard = `
-    <article class="ascii-card">
-      <pre>+----------------------------------+
-| EDUCATION &amp; CERTIFICATIONS       |
-| MBA (2024) • B.Com (2021)        |
-+----------------------------------+</pre>
-      <ul>${PROFILE.certifications.slice(0, 6).map((c) => `<li>${c}</li>`).join("")}</ul>
-    </article>`;
-
-  box.innerHTML = expCards.join("") + eduCard;
-}
-
-function renderFaqs() {
-  const list = document.getElementById("faqList");
-  list.innerHTML = INTERVIEW_FAQS.map(
-    (item, i) => `
-    <div class="faq-item ${i === 0 ? "open" : ""}">
-      <button class="faq-q"><span>${item.q}</span><span>${i === 0 ? "−" : "+"}</span></button>
-      <div class="faq-a">${item.a}</div>
+function renderAccordion() {
+  const list = document.getElementById("accordionList");
+  list.innerHTML = ACCORDION_ITEMS.map(
+    (item, idx) => `
+    <div class="acc-row ${idx % 2 === 1 ? "dark-row" : ""} ${idx === 0 ? "open" : ""}">
+      <button class="acc-btn">
+        <span>${item.title}</span>
+        <span class="acc-plus">${idx === 0 ? "−" : "+"}</span>
+      </button>
+      <div class="acc-panel">${item.body}</div>
     </div>`
   ).join("");
 
-  list.querySelectorAll(".faq-q").forEach((btn) => {
+  list.querySelectorAll(".acc-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const parent = btn.parentElement;
-      const open = parent.classList.toggle("open");
-      btn.lastElementChild.textContent = open ? "−" : "+";
+      const row = btn.parentElement;
+      const isOpen = row.classList.toggle("open");
+      btn.querySelector(".acc-plus").textContent = isOpen ? "−" : "+";
     });
   });
 }
@@ -148,17 +236,16 @@ function renderProjects() {
   });
 
   document.getElementById("repoCountBadge").textContent = `(${filtered.length})`;
-  const grid = document.getElementById("projectsGrid");
-  grid.innerHTML = filtered
+  document.getElementById("projectsGrid").innerHTML = filtered
     .map(
       (r) => `
       <article class="repo-card">
         <div>
-          <div class="repo-date">${r.lang || "Multi-stack"} · ★ ${r.stars ?? 0}</div>
-          <a href="${r.url}" target="_blank" rel="noreferrer" class="repo-title">${r.name}</a>
-          <p>${r.desc || "Open-source security & automation repository."}</p>
+          <span class="repo-tag">${r.category.toUpperCase()} • ${r.lang || "Multi-stack"}</span>
+          <h4>${r.name}</h4>
+          <p>${r.desc || "Enterprise security & automation repository."}</p>
         </div>
-        <div><span class="repo-pill">${r.category.toUpperCase()}</span></div>
+        <a href="${r.url}" target="_blank" rel="noreferrer" class="repo-link">View project ↗</a>
       </article>`
     )
     .join("");
@@ -182,8 +269,8 @@ async function syncLiveGithub() {
     if (mapped.length > 0) {
       ALL_REPOS = mapped;
       renderProjects();
-      showToast(`Synced ${mapped.length} live repos`);
-      appendTerminal(`[ok] Synced ${mapped.length} live repositories from @${PROFILE.handle}.`);
+      showToast(`Synced ${mapped.length} live repos from @${PROFILE.handle}`);
+      appendTerminal(`[ok] Synced ${mapped.length} live repositories.`);
     }
   } catch (err) {
     appendTerminal(`[warn] Using cached profile repos (${err.message}).`);
@@ -205,60 +292,29 @@ function handleTerminalCommand(raw) {
   appendTerminal(`Unknown command '${cmd}'. Type 'help'.`);
 }
 
-function initAnimations() {
-  // Staggered highlight sweep on hero load
-  const highlights = document.querySelectorAll(".hero-serif .hl");
-  highlights.forEach((el, idx) => {
-    setTimeout(() => el.classList.add("revealed"), 180 + idx * 190);
-  });
-
-  // Scroll-triggered reveal for editorial sections, cards, and FAQ items
-  const targets = document.querySelectorAll(
-    ".editorial-section, .foot-item, .agent-col, .cream-studio, .ascii-card, .faq-item, .repo-card"
-  );
-  targets.forEach((el) => el.classList.add("reveal"));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  targets.forEach((el) => observer.observe(el));
-
-  // Auto-play Studio SOC L2 walkthrough until user clicks
-  let userInteracted = false;
-  const keys = ["powershell", "bruteforce", "exfil"];
-  let step = 0;
-  const simBtns = document.querySelectorAll(".sim-btn");
-  simBtns.forEach((b) => b.addEventListener("click", () => { userInteracted = true; }));
-
-  setInterval(() => {
-    if (userInteracted) return;
-    step = (step + 1) % keys.length;
-    const key = keys[step];
-    simBtns.forEach((b) => b.classList.toggle("active", b.dataset.sim === key));
-    document.getElementById("simOutput").textContent = SIM_SCENARIOS[key];
-  }, 4200);
-}
-
 async function init() {
-  initFloatingNote();
+  runPreloader();
   const resp = await fetch("data/profile.json");
   PROFILE = await resp.json();
 
   document.getElementById("heroSummary").textContent = PROFILE.summary;
   ALL_REPOS = PROFILE.featuredRepos.map((r) => ({ ...r, stars: 0 }));
 
-  renderExperienceMatrix();
-  renderFaqs();
+  renderExperience();
+  renderAccordion();
   renderProjects();
-  initAnimations();
+  drawWaveChart();
+  window.addEventListener("resize", drawWaveChart);
+  initScrollRevealsAndCounters();
+
+  document.querySelectorAll(".wave-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.wave;
+      visibleWaves[k] = !visibleWaves[k];
+      btn.classList.toggle("active", visibleWaves[k]);
+      drawWaveChart();
+    });
+  });
 
   document.getElementById("simOutput").textContent = SIM_SCENARIOS.powershell;
   document.querySelectorAll(".sim-btn").forEach((btn) => {
@@ -269,15 +325,13 @@ async function init() {
     });
   });
 
-  appendTerminal(`Welcome to ${PROFILE.name}'s interactive studio. Type 'help'.`);
+  appendTerminal(`Welcome to ${PROFILE.name}'s CLI. Type 'help'.`);
   syncLiveGithub();
 
-  const copyEmail = async () => {
+  document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     await navigator.clipboard.writeText(PROFILE.email);
     showToast(`Copied ${PROFILE.email}`);
-  };
-  document.getElementById("reachOutBtn").addEventListener("click", copyEmail);
-  document.getElementById("copyEmailPill").addEventListener("click", copyEmail);
+  });
   document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
     await navigator.clipboard.writeText(PROFILE.phone);
     showToast(`Copied ${PROFILE.phone}`);
@@ -286,27 +340,13 @@ async function init() {
   document.getElementById("refreshGithubBtn").addEventListener("click", syncLiveGithub);
   document.getElementById("repoSearch").addEventListener("input", renderProjects);
 
-  document.querySelectorAll(".filter-pills").forEach((group) => {
-    group.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill");
-      if (!btn) return;
-      group.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+  document.querySelectorAll(".filter-pills .pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pills .pill").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
       activeRepoFilter = btn.dataset.filter;
       renderProjects();
     });
-  });
-
-  document.getElementById("askForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = document.getElementById("askInput").value.trim().toLowerCase();
-    const reply = document.getElementById("askReply");
-    if (!q) return;
-    if (/sla|metric|impact/.test(q)) reply.textContent = "Sustained 98%+ SLA across ConnectWise & Freshdesk, and reduced onsite interventions by 30%+ via RMM.";
-    else if (/entra|ad|intune|m365/.test(q)) reply.textContent = "4+ yrs managing Entra ID, AD DS/GPO, Hybrid Entra Connect, Intune MDM/Autopilot, RBAC, MFA & Conditional Access.";
-    else if (/aws|cloud|linux|docker/.test(q)) reply.textContent = "Configured AWS VPCs (subnets, IGW, NAT, NACLs), hardened Ubuntu/CentOS servers, and built Docker/CI pipelines.";
-    else reply.textContent = "4+ yrs Enterprise IT & SOC L2 + AI Automation. Email mdmufasil893@gmail.com or try the Terminal above!";
-    reply.classList.add("show");
   });
 
   document.getElementById("terminalForm").addEventListener("submit", (e) => {
@@ -315,11 +355,15 @@ async function init() {
     termInput.value = "";
   });
 
+  const focusTerminal = () => {
+    document.getElementById("terminalSection").scrollIntoView({ behavior: "smooth" });
+    termInput.focus();
+  };
+  document.getElementById("openTerminalBtn").addEventListener("click", focusTerminal);
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      document.getElementById("terminalSection").scrollIntoView({ behavior: "smooth" });
-      termInput.focus();
+      focusTerminal();
     }
   });
 }
