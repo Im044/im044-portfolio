@@ -7,6 +7,36 @@ const termOut = document.getElementById("terminalOutput");
 const termInput = document.getElementById("terminalInput");
 const toastEl = document.getElementById("toast");
 
+const QA_ANSWERS = {
+  strength:
+    "Tier-2 Incident & Identity Specialist: I diagnose complex Entra ID / AD DS Kerberos/NTLM, Intune MDM, Defender, and AWS VPC issues under strict 98%+ SLAs—and write PowerShell/Python automation so repeat tickets disappear.",
+  impact:
+    "Cut onsite physical interventions by 30%+ via secure RMM & N-able diagnostics, reclaimed unused O365 licenses to optimize tenant spend, and built local-first SOC triage & AI agent tools.",
+  stack:
+    "Rare blend of Enterprise IT + SOC L2 Security + AI Automation: I don't just monitor alerts—I harden endpoints, automate containment playbooks, and ship production Docker/CI tooling."
+};
+
+const SIM_SCENARIOS = {
+  powershell:
+    "[CRITICAL] T1059.001 — Encoded PowerShell Execution\n" +
+    "Host: WS-FIN-04 | User: jdoe | Event: Sysmon ID 1\n" +
+    "1. Triage: Decode Base64 payload & inspect parent process (WinWord/Outlook -> powershell.exe).\n" +
+    "2. Containment: Isolate WS-FIN-04 in Microsoft Defender for Endpoint; revoke Entra ID refresh tokens.\n" +
+    "3. Root Cause: Block unsigned script execution via Intune ASR rules & review mail gateway logs.",
+  bruteforce:
+    "[HIGH] T1110 — Credential Brute Force\n" +
+    "Host: WIN-SRV-01 | Source IP: 185.220.101.4 | Event ID: 4625 (12+ failures)\n" +
+    "1. Triage: Correlate source IP reputation, check AD lockout events & Entra Conditional Access logs.\n" +
+    "2. Containment: Block IP at perimeter/WAF, enforce MFA + impossible-travel Conditional Access.\n" +
+    "3. Root Cause: Disable legacy NTLM/basic auth protocols and audit privileged AD groups.",
+  exfil:
+    "[HIGH] T1041 — Potential C2 Data Exfiltration\n" +
+    "Host: WS-FIN-04 | Dest: 45.83.22.11 | Outbound: 85.0 MB\n" +
+    "1. Triage: Inspect NetFlow/DNS queries, process socket owner, and Sophos/Zorus firewall telemetry.\n" +
+    "2. Containment: Quarantine host, sinkhole destination IP/domain, preserve memory/disk artifacts.\n" +
+    "3. Root Cause: Patch egress policy gaps and update SIEM correlation threshold."
+};
+
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
@@ -16,6 +46,41 @@ function showToast(msg) {
 function appendTerminal(text) {
   termOut.textContent += (termOut.textContent ? "\n" : "") + text;
   termOut.scrollTop = termOut.scrollHeight;
+}
+
+function startTypingRoles() {
+  const roles = [
+    "SOC Analyst L2 — Threat Triage & Incident Response",
+    "Senior IT Systems Admin — M365, Entra ID, Intune & AWS",
+    "AI & Multi-Agent Builder — Python, TypeScript & Ollama"
+  ];
+  const el = document.getElementById("typingRole");
+  let idx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function tick() {
+    const current = roles[idx];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+      setTimeout(tick, 38);
+    } else {
+      el.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        idx = (idx + 1) % roles.length;
+        setTimeout(tick, 300);
+        return;
+      }
+      setTimeout(tick, 20);
+    }
+  }
+  tick();
 }
 
 function inferCategory(name, desc) {
@@ -33,7 +98,7 @@ function renderSkills() {
   grid.innerHTML = cats
     .map(
       (cat) => `
-      <article class="bento-card">
+      <article class="bento-card glow-card">
         <h3>${cat.title}</h3>
         <div class="tag-list">
           ${cat.items.map((item) => `<span class="tag">${item}</span>`).join("")}
@@ -48,7 +113,7 @@ function renderExperience() {
   list.innerHTML = PROFILE.experience
     .map(
       (exp) => `
-      <article class="bento-card">
+      <article class="bento-card glow-card">
         <div class="exp-header">
           <div>
             <h3>${exp.role}</h3>
@@ -81,7 +146,7 @@ function renderProjects() {
   grid.innerHTML = filtered
     .map(
       (r) => `
-      <article class="bento-card repo-card">
+      <article class="bento-card glow-card repo-card">
         <div>
           <a href="${r.url}" target="_blank" rel="noreferrer">${r.name}</a>
           <p>${r.desc || "Open-source engineering & automation project."}</p>
@@ -129,10 +194,7 @@ function handleTerminalCommand(raw) {
   if (!cmd) return;
   appendTerminal(`$ ${raw}`);
 
-  if (cmd === "clear") {
-    termOut.textContent = "";
-    return;
-  }
+  if (cmd === "clear") { termOut.textContent = ""; return; }
   if (cmd === "help") {
     appendTerminal("Commands: whoami | skills | soc | experience | projects | certs | contact | sync | clear");
     return;
@@ -166,19 +228,23 @@ function handleTerminalCommand(raw) {
     appendTerminal(`Email: ${PROFILE.email}\nPhone: ${PROFILE.phone}\nGitHub: ${PROFILE.github}\nLinkedIn: ${PROFILE.linkedin}`);
     return;
   }
-  if (cmd === "sync") {
-    syncLiveGithub();
-    return;
-  }
+  if (cmd === "sync") { syncLiveGithub(); return; }
   appendTerminal(`Unknown command: '${cmd}'. Type 'help' for available commands.`);
 }
 
 async function init() {
+  startTypingRoles();
+
+  const spotlight = document.getElementById("spotlight");
+  document.addEventListener("mousemove", (e) => {
+    spotlight.style.setProperty("--mx", `${e.clientX}px`);
+    spotlight.style.setProperty("--my", `${e.clientY}px`);
+  });
+
   const resp = await fetch("data/profile.json");
   PROFILE = await resp.json();
 
   document.getElementById("heroName").textContent = PROFILE.name;
-  document.getElementById("heroHeadline").textContent = PROFILE.headline;
   document.getElementById("heroSummary").textContent = PROFILE.summary;
   document.getElementById("githubLink").href = PROFILE.github;
   document.getElementById("linkedinLink").href = PROFILE.linkedin;
@@ -207,6 +273,26 @@ async function init() {
     .map((c) => `<li>${c}</li>`)
     .join("");
 
+  // Interview Q&A & SOC Simulator defaults
+  document.getElementById("qaAnswer").textContent = QA_ANSWERS.strength;
+  document.getElementById("simOutput").textContent = SIM_SCENARIOS.powershell;
+
+  document.querySelectorAll(".qa-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".qa-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("qaAnswer").textContent = QA_ANSWERS[btn.dataset.qa];
+    });
+  });
+
+  document.querySelectorAll(".sim-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".sim-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("simOutput").textContent = SIM_SCENARIOS[btn.dataset.sim];
+    });
+  });
+
   ALL_REPOS = PROFILE.featuredRepos.map((r) => ({ ...r, stars: 0 }));
   renderSkills();
   renderExperience();
@@ -219,6 +305,11 @@ async function init() {
     await navigator.clipboard.writeText(PROFILE.email);
     showToast(`Copied ${PROFILE.email}`);
   });
+  document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
+    await navigator.clipboard.writeText(PROFILE.phone);
+    showToast(`Copied ${PROFILE.phone}`);
+  });
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
 
   document.getElementById("refreshGithubBtn").addEventListener("click", syncLiveGithub);
   document.getElementById("repoSearch").addEventListener("input", renderProjects);

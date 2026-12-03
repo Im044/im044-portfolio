@@ -8,37 +8,79 @@
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
+  <div id="spotlight" class="spotlight" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">&gt;_ <span>Im044</span></a>
       <nav class="nav-links">
+        <a href="#interview">Interview Live</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#credentials">Certifications</a>
+        <a href="#credentials">Certs</a>
       </nav>
-      <button id="openTerminalBtn" class="cmd-btn" title="Open Interactive Terminal (Ctrl+K)">
-        <span>Terminal</span> <kbd>Ctrl+K</kbd>
-      </button>
+      <div class="top-actions">
+        <button id="printBtn" class="mini-btn" title="Print or Save as PDF">Save PDF</button>
+        <button id="openTerminalBtn" class="cmd-btn" title="Open Interactive Terminal (Ctrl+K)">
+          <span>Terminal</span> <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <!-- Hero Bento -->
-    <section class="hero bento-card">
-      <div class="status-pill"><span class="dot"></span> Available for SOC L2 • IT Infrastructure • AI Automation</div>
+    <section class="hero bento-card glow-card">
+      <div class="hero-top-row">
+        <div class="status-pill"><span class="dot"></span> Open to SOC L2 • Senior IT Systems • AI Automation</div>
+        <span class="loc-badge">Hyderabad, India • Immediate Joiner</span>
+      </div>
+
       <h1 id="heroName">MOHD MUFFASIL</h1>
-      <p id="heroHeadline" class="headline"></p>
+      <p class="typing-line"><span id="typingRole"></span><span class="cursor">|</span></p>
       <p id="heroSummary" class="summary"></p>
 
       <div class="hero-actions">
-        <a id="githubLink" href="https://github.com/Im044" target="_blank" rel="noreferrer" class="btn primary">GitHub Profile</a>
+        <a id="githubLink" href="https://github.com/Im044" target="_blank" rel="noreferrer" class="btn primary">GitHub (@Im044)</a>
         <a id="linkedinLink" href="https://linkedin.com/in/mohd-muffasil-661191209" target="_blank" rel="noreferrer" class="btn secondary">LinkedIn</a>
         <button id="copyEmailBtn" class="btn secondary">Copy Email</button>
+        <button id="copyPhoneBtn" class="btn secondary">Copy Phone</button>
       </div>
 
       <div id="metricsGrid" class="metrics-grid"></div>
+    </section>
+
+    <!-- Interview Live Showcase (Recruiter Pitch + SOC L2 Simulator) -->
+    <section id="interview" class="section two-col">
+      <article class="bento-card glow-card">
+        <div class="card-badge">INTERVIEW BRIEFING</div>
+        <h2>60-Second Recruiter Pitch</h2>
+        <p class="muted-text">
+          Enterprise IT &amp; SOC L2 specialist with <strong>4+ years</strong> resolving complex Tier-2 escalations at
+          <strong>98%+ SLA</strong>. I combine hands-on <strong>Microsoft 365 / Entra ID / Intune / Defender</strong> governance
+          with <strong>Python, PowerShell &amp; local-first AI agents</strong> to automate triage, cut onsite interventions by
+          <strong>30%+</strong>, and harden Windows, Linux, and AWS VPC infrastructure.
+        </p>
+        <div class="qa-tabs">
+          <button class="qa-btn active" data-qa="strength">Core Strength</button>
+          <button class="qa-btn" data-qa="impact">Biggest Impact</button>
+          <button class="qa-btn" data-qa="stack">Why Hire Me</button>
+        </div>
+        <div id="qaAnswer" class="qa-answer"></div>
+      </article>
+
+      <article class="bento-card glow-card">
+        <div class="card-badge">LIVE DEMO</div>
+        <h2>SOC L2 Alert Triage Simulator</h2>
+        <p class="muted-text">Click an incoming alert to preview my live Tier-2 investigation &amp; containment playbook:</p>
+        <div class="sim-buttons">
+          <button class="sim-btn active" data-sim="powershell">T1059.001 PowerShell</button>
+          <button class="sim-btn" data-sim="bruteforce">T1110 Brute Force</button>
+          <button class="sim-btn" data-sim="exfil">T1041 C2 Exfil</button>
+        </div>
+        <div id="simOutput" class="sim-box"></div>
+      </article>
     </section>
 
     <!-- Interactive Terminal Widget -->
@@ -96,11 +138,11 @@
 
     <!-- Education & Certifications -->
     <section id="credentials" class="section two-col">
-      <div class="bento-card">
+      <div class="bento-card glow-card">
         <h3>Education</h3>
         <div id="educationList" class="stack-list"></div>
       </div>
-      <div class="bento-card">
+      <div class="bento-card glow-card">
         <h3>Professional Certifications</h3>
         <ul id="certsList" class="certs-list"></ul>
       </div>
